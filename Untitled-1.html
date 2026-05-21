@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top,#ffd4e5,#ff9fc3,#ff7bab);
+    font-family:'Poppins',sans-serif;
+}
+
+/* FONDO CORAZONES */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:white;
+    animation:float linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* CARTA */
+
+.wrapper{
+    position:relative;
+    width:550px;
+    height:380px;
+    z-index:5;
+    perspective:2000px;
+}
+
+.envelope{
+    content:"para andrezly";
+    position:absolute;
+    bottom: 15px;
+    left: 20px;
+    color: white;
+    font-family: cursive;
+    font-size: 20px;
+    z-index:10;
+    text-shadow:0, 2px, 5px, rgba(0,0,0,.3);}
+   .envelope {position:relative;
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff5d8f;
+    border-radius:20px;
+    box-shadow:
+    0 25px 40px rgba(0,0,0,.25),
+    inset 0 0 20px rgba(255,255,255,.3);
+    overflow:hidden;
+}
+
+
+/* TAPA */
+.envelope{
+      content:"Para: María ❤️";
+    position:absolute;
+    bottom:15px;
+    left:20px;
+    color:white;
+    font-family:'Dancing Script',cursive;
+    font-size:20px;
+    z-index:10;
+    text-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+.flap{
+    
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff76a5;
+    clip-path:polygon(0 0,100% 0,50% 58%);
+    transform-origin:top;
+    transition:1.3s ease;
+    z-index:6;
+}
+
+/* BOTON */
+
+.seal{
+    position:absolute;
+    width:85px;
+    height:85px;
+    background:linear-gradient(145deg,#ff2f6d,#ff7aa6);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:38px;
+    cursor:pointer;
+    z-index:7;
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.25),
+    inset 0 0 10px rgba(255,255,255,.4);
+    transition:.3s;
+}
+
+.seal:hover{
+    transform:translate(-50%,-50%) scale(1.08);
+}
+
+/* PAPEL */
+
+.letter{
+    position:absolute;
+    width:88%;
+    height:88%;
+    background:#faddc0;
+    left:6%;
+    bottom:-100%;
+    border-radius:15px;
+    padding:40px;
+    overflow:auto;
+    transform:translateY(0);
+
+    transition:1.8s cubic-bezier(0.68,-0.55,0.27,1.55);
+
+    z-index:2;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.18);
+}
+
+/* LINEAS PAPEL */
+
+.letter::before{
+    content:"";
+    position:absolute;
+    left:35px;
+    top:0;
+    width:2px;
+    height:100%;
+    background:#faddc0;
+}
+
+.content{
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:55px;
+    color:#ff4f87;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+p{
+    font-size:18px;
+    line-height:1.9;
+    color:#555;
+    margin-bottom:18px;
+}
+
+/* ABRIR */
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    bottom:6%;
+}
+
+.open .seal{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* BRILLO */
+
+.glow{
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:rgba(255,255,255,.15);
+    filter:blur(100px);
+    border-radius:50%;
+    z-index:0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px){
+
+.wrapper{
+    width:92%;
+    height:70%;
+}
+
+h1{
+    font-size:42px;
+}
+
+p{
+    font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="hearts"></div>
+
+<div class="wrapper" id="card">
+
+    <div class="envelope">
+
+        <div class="flap"></div>
+
+        <div class="seal" onclick="openLetter()">
+            ❤️
+        </div>
+
+        <div class="letter">
+            <div class="content">
+
+                <h1>Para Ti</h1>
+
+                <p>
+                No sé si esto se pueda explicar bien con palabras,
+                pero quería intentarlo de una forma bonita.
+                </p>
+
+                <p>
+                sabes que gustas, y no solo por cómo te vez,
+                sino por cómo eres cuando hablas, cuando ríes, cuando te arrechas y cuando simplemente estás tú.
+                
+                </p>
+
+                <p>
+                A veces intento disimular lo mucho que me gustas,
+                pero la verdad es que pienso demasiado en ti,
+                auque me lo prohibas no lo voy a dejar de hacer.
+                </p>
+
+                <p>
+               por que por las pocas veces que te logro aver siempre me 
+               pierdo en esos ojistos lindo y brillante que tu tienes y 
+               me enamoras mas 
+                </p>
+
+                <p>
+                 y quiero que sepas que quiero que seas la primera mujer que 
+                 AME por siempree y que cada dia que pase me gustes mass de 
+                 lo que me gustas hoy.
+                </p>
+                <p>y espero que pronto me dejes entrar en tu corazon❤️</p>
+
+                <p style="text-align:center;
+                margin-top:35px;
+                font-family:'Great Vibes',cursive;
+                font-size:42px;
+                color:#ff4f87;">
+                Con cariño ❤️
+                </p>
+            <a style="color: #ff4f87;"
+            href="https://www.tiktok.com/@cristian.perezz/video/7589399530139929877?is_from_webapp=1&sender_device=pc&web_id=7515176115280922118" target="_blank">"TOCA AQUI"</a>
+    
+            
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openLetter(){
+    document.getElementById("card").classList.add("open");
+}
+
+/* CORAZONES */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+
+    heart.style.animationDuration = (Math.random()*4 + 4) + "s";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
